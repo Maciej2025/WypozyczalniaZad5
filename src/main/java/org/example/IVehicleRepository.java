@@ -8,9 +8,6 @@ public interface IVehicleRepository{
 
     List<Vehicle> getVehicles();
 
-    void save();
-    void load();
-
     void add(Vehicle vehicle);
     boolean remove(int id);
     Vehicle getVehicle(int id);

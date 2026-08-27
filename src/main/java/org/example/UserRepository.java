@@ -42,7 +42,7 @@ public class UserRepository implements IUserRepository {
         }
     }
 
-    @Override
+
     public void save(){
         try(PrintWriter writer = new PrintWriter(new FileWriter(nazwa_pliku))){
             for(User x : listaUserow){
@@ -59,7 +59,7 @@ public class UserRepository implements IUserRepository {
         }
     }
 
-    @Override
+
     public void load(){
         listaUserow.clear();
         try (BufferedReader reader = new BufferedReader(new FileReader(nazwa_pliku))){
@@ -92,4 +92,29 @@ public class UserRepository implements IUserRepository {
             System.out.println("Błąd: błędny odczyt pliku użytkowników");
         }
     }
+
+    @Override
+    public boolean addUser(User user){
+        for(User x : listaUserow){
+            if(x.getLogin().equals(user.getLogin())){
+                return false;
+            }
+        }
+        listaUserow.add(user);
+        save();
+        return true;
+    }
+
+    @Override
+    public boolean removeUser(String login){
+        for(int i = 0; i < listaUserow.size(); i++){
+            if(listaUserow.get(i).getLogin().equals(login)){
+                listaUserow.remove(i);
+                save();
+                return true;
+            }
+        }
+        return false;
+    }
+
 }

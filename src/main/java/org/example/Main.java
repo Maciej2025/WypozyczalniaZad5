@@ -17,6 +17,7 @@ public class Main {
         while (systemDziala){
             System.out.println("\n-------== Menu ==-------");
             System.out.println("1. Zaloguj się do systemu");
+            System.out.println("2. Zarejestruj się");
             System.out.println("0. Wyjdź z programu");
             System.out.print("Wybierz opcję: ");
 
@@ -25,7 +26,27 @@ public class Main {
             if(opcjaStart.equals("0")){
                 System.out.println("Koniec programu");
                 systemDziala = false;
-                break;
+                break;     //////////////////////////////////////
+            }else if(opcjaStart.equals("2") == true){
+                System.out.println("\n-------== Rejestracja ==-------");
+                System.out.print("Podaj nowy login: ");
+                String nowyLogin = scanner.nextLine();
+
+                System.out.print("Podaj hasło: ");
+                String noweHaslo = scanner.nextLine();
+
+                String hashedHaslo = Authentication.hashPassword(noweHaslo);
+                User nowyUser = new User(nowyLogin, hashedHaslo, Role.USER, null);
+
+                if(repozytoriumUserow.addUser(nowyUser)){
+                    System.out.println("Konto zostało pomyślnie utworzone");
+                }else{
+                    System.out.println("Błąd: Użytkownik o takim loginie już istnieje");
+                }
+
+                continue;
+
+                /////////////////////////////////////////
             }else if(opcjaStart.equals("1") == false){
                 System.out.println("Nieznana opcja, spróbuj ponownie");
                 continue;
@@ -154,6 +175,7 @@ public class Main {
         System.out.println("2. Dodaj nowy pojazd");
         System.out.println("3. Usuń pojazd");
         System.out.println("4. Wyświetl listę użytkowników i ich pojazdy");
+        System.out.println("5. Usuń użytkownika");
         System.out.println("0. Wyloguj się");
         System.out.print("Wybierz opcję: ");
 
@@ -252,6 +274,25 @@ public class Main {
                         }else{
                             System.out.println("Brak");
                         }
+                    }
+                }
+                break;
+            case "5":
+
+                System.out.print("\nPodaj login użytkownika do usunięcia: ");
+                String loginDoUsuniecia = scanner.nextLine();
+
+                User sprawdzanyUser = repozytoriumUserow.getUser(loginDoUsuniecia);
+
+                if(sprawdzanyUser == null){
+                    System.out.println("Błąd: Taki użytkownik nie istnieje");
+                }else if(sprawdzanyUser.getRentedVehicleId() != null){
+                    System.out.println("Błąd: Użytkownik ma wypożyczony pojazd (ID: " + sprawdzanyUser.getRentedVehicleId() + " )");
+                }else if(sprawdzanyUser.getRole() == Role.ADMIN){
+                    System.out.println("Błąd: Nie można usunąć konta administratora");
+                }else{
+                    if(repozytoriumUserow.removeUser(loginDoUsuniecia)){
+                        System.out.println("Sukces: Usunięto użytkownika " + loginDoUsuniecia);
                     }
                 }
                 break;

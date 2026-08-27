@@ -8,7 +8,8 @@ public interface IUserRepository{
 
     List<User> getUsers();
 
-    void save();
-    void load();
     void update(User user);
+
+    boolean addUser(User user);
+    boolean removeUser(String login);
 }

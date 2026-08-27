@@ -79,7 +79,7 @@ public class VehicleRepository implements IVehicleRepository{
     }
 
 
-    @Override
+
     public void save(){
         try (PrintWriter writer = new PrintWriter(new FileWriter(nazwa_pliku))){
             for (Vehicle x : listaPojazdow){
@@ -90,7 +90,7 @@ public class VehicleRepository implements IVehicleRepository{
         }
     }
 
-    @Override
+
     public void load() {
         listaPojazdow.clear();
         try(BufferedReader reader = new BufferedReader(new FileReader(nazwa_pliku))){
